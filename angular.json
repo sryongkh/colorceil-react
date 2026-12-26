@@ -79,7 +79,8 @@
               "src/app/features/auth/auth.ts",
               "src/app/features/palettes/catalog/catalog.ts",
               "src/app/features/palettes/generator/generator.ts",
-              "src/app/shared/utils/color.ts"
+              "src/app/shared/utils/color.ts",
+              "src/app/shared/utils/mood.ts"
             ],
             "coverageReporters": [
               "text",

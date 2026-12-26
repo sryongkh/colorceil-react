@@ -1,0 +1,47 @@
+<section id="mood" class="mood-picker" aria-labelledby="mood-title">
+  <h2 id="mood-title">How are you feeling?</h2>
+  <p class="muted">
+    We compare each palette’s colors to your mood. Your choice isn’t saved or
+    sent anywhere.
+  </p>
+  <div class="mood-options" role="group" aria-labelledby="mood-title">
+    @for (option of feelings; track option.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="feeling() === option"
+        (click)="choose(option)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+  @if (feeling(); as current) {
+    <div class="mood-options mood-goal" role="group" aria-label="Color goal">
+      <button
+        type="button"
+        [attr.aria-pressed]="goal() === 'match'"
+        (click)="goal.set('match')"
+      >
+        Match my mood
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="goal() === 'shift'"
+        (click)="goal.set('shift')"
+      >
+        {{ current.shiftLabel }}
+      </button>
+    </div>
+    <p class="sr-only" role="status">
+      {{ picks().length }} palettes suggested for {{ current.label }}.
+    </p>
+    <div class="palette-grid">
+      @for (palette of picks(); track palette._id) {
+        <div>
+          <app-palette-card [palette]="palette" />
+          <p class="mood-reason">{{ describe(palette.colors) }}</p>
+        </div>
+      }
+    </div>
+  }
+</section>

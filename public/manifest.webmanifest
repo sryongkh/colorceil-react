@@ -1,0 +1,29 @@
+{
+  "name": "COLORceil — Color Palette Studio",
+  "short_name": "COLORceil",
+  "description": "Discover inspiring color palettes for branding, websites, and creative projects. Explore color combinations by mood and create your own five-color palette.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffef9",
+  "theme_color": "#ffb443",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

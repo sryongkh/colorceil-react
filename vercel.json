@@ -7,9 +7,20 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
-      "includeFiles": "src/shared/palettes.json"
+      "includeFiles": "src/data/example-palettes.json"
     }
   },
+  "headers": [
+    {
+      "source": "/assets/fonts/:file*.woff2",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" },
     { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }

@@ -18,6 +18,12 @@ const passwordValid = (value) =>
 const emailValue = (value) =>
   typeof value === "string" ? value.trim().toLowerCase() : "";
 const publicUser = (user) => ({ id: user._id.toString(), email: user.email });
+const MAX_PALETTES = 200;
+// Missing or invalid limits fall back to the full public library.
+export const paletteLimit = (value) =>
+  /^[1-9]\d{0,3}$/.test(value ?? "")
+    ? Math.min(Number(value), MAX_PALETTES)
+    : MAX_PALETTES;
 const digest = (token) => createHash("sha256").update(token).digest("hex");
 
 export function createApp({
@@ -231,15 +237,15 @@ export function createApp({
     });
     res.json({ message: "Password updated. Sign in with your new password." });
   });
-  app.get("/api/palettes", async (_req, res) =>
-    res.json({
-      palettes: await Palette.find()
-        .sort({ createdAt: -1, _id: -1 })
-        .limit(200)
-        .select("-owner -seedKey -__v")
-        .lean(),
-    }),
-  );
+  app.get("/api/palettes", async (req, res) => {
+    const palettes = await Palette.find()
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(paletteLimit(req.query.limit))
+      .select("-owner -seedKey -__v")
+      .lean();
+    // Identical for every visitor, so a CDN may share it briefly. Set only after the query succeeds.
+    res.set("Cache-Control", "public, max-age=0, s-maxage=60").json({ palettes });
+  });
   app.get("/api/palettes/mine", requireUser, async (req, res) =>
     res.json({
       palettes: await Palette.find({ owner: req.user._id })

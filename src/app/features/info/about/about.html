@@ -1,0 +1,98 @@
+<section class="page-width section info-page">
+  <div class="info-hero">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> About {{ site.name }}</p>
+      <h1>
+        Built for bold ideas and<br /><span class="highlight"
+          >effortless color.</span
+        >
+      </h1>
+      <p class="intro">
+        COLORceil is a lightweight color palette studio for designers,
+        developers, illustrators, and anyone building a visual identity. Browse
+        curated moods, fine-tune five-color combinations, and keep your favorite
+        palettes ready for your next project.
+      </p>
+      <div class="actions">
+        <a class="button blue" routerLink="/palettes">Explore palettes ↗</a>
+        <a class="button pink" routerLink="/generate-palettes"
+          >Open palette creator ↗</a
+        >
+      </div>
+    </div>
+    <div class="info-swatch-card" aria-label="COLORceil brand palette">
+      <div class="info-swatch-bars">
+        @for (color of samplePalette; track color) {
+          <span [style.background]="color"></span>
+        }
+      </div>
+      <div class="info-swatch-meta">
+        <strong>COLORceil Signature</strong>
+        <span>5 shades · HEX &amp; RGB ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-width section info-section">
+  <div class="section-heading">
+    <h2>What makes COLORceil different</h2>
+    <a routerLink="/guide">Read the Color Guide ↗</a>
+  </div>
+  <div class="feature-grid">
+    @for (feature of features; track feature.title) {
+      <article class="feature-card" [class]="'feature-card accent-' + feature.accent">
+        <p class="eyebrow">{{ feature.eyebrow }}</p>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="info-band section">
+  <div class="page-width two-col-cards">
+    <article class="content-card">
+      <p class="eyebrow">How it works</p>
+      <h2>Simple, transparent, and distraction-free.</h2>
+      <p>
+        No paywalls, no clutter, and no third-party ad trackers. You can browse
+        the entire library and craft custom palettes without creating an
+        account—your edits stay safely stored in your browser as you work.
+      </p>
+      <p>
+        When you want to collect palettes across devices, sign up with an email
+        and password. Saved palettes appear in your personal collection and join
+        the public library to inspire other creators, while remaining strictly
+        yours to delete at any time.
+      </p>
+    </article>
+
+    <article class="content-card contact-card" id="contact">
+      <p class="eyebrow">Contact &amp; feedback</p>
+      <h2>Say hello or share an idea.</h2>
+      <p>
+        Have a question about COLORceil, spotted an issue, or want to suggest a
+        new mood collection? Open an issue on GitHub.
+      </p>
+      <dl class="contact-list">
+        <div>
+          <dt>Source &amp; Issue Tracker</dt>
+          <dd>
+            <a [href]="site.githubUrl" target="_blank" rel="noopener noreferrer"
+              >GitHub Repository ↗</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>Policies &amp; Help</dt>
+          <dd class="inline-links">
+            <a routerLink="/guide">Color Guide &amp; FAQ</a>
+            <a routerLink="/privacy">Privacy Policy</a>
+            <a routerLink="/terms">Terms of Use</a>
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>

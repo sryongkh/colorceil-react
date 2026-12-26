@@ -1,0 +1,96 @@
+<section class="page-width section info-page">
+  <p class="eyebrow"><span class="dot"></span> Color guide &amp; FAQ</p>
+  <h1>How to build palettes that <span class="highlight">work.</span></h1>
+  <p class="intro">
+    A practical field guide to choosing harmonious five-color combinations,
+    balancing contrast, turning HEX codes into reusable CSS tokens, and getting
+    the most out of COLORceil.
+  </p>
+  <div class="actions">
+    <a class="button pink" routerLink="/generate-palettes"
+      >Try the palette creator ↗</a
+    >
+    <a class="button" routerLink="/guide" fragment="faq">Jump to FAQ ↓</a>
+  </div>
+</section>
+
+<section class="page-width section info-section">
+  <div class="section-heading">
+    <h2>Four essentials of a balanced palette</h2>
+    <a routerLink="/palettes">See live examples ↗</a>
+  </div>
+  <div class="principle-grid">
+    @for (item of principles; track item.step) {
+      <article class="principle-card">
+        <div class="principle-swatches" aria-hidden="true">
+          @for (color of item.swatches; track color) {
+            <span [style.background]="color"></span>
+          }
+        </div>
+        <div class="principle-body">
+          <p class="eyebrow">{{ item.step }}</p>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <p class="principle-tip"><strong>Tip:</strong> {{ item.tip }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="info-band section">
+  <div class="page-width two-col-cards">
+    <article class="content-card">
+      <p class="eyebrow">From swatches to code</p>
+      <h2>Turn 5 HEX codes into CSS tokens.</h2>
+      <p>
+        Once you copy your five HEX codes from COLORceil, map each shade to a
+        semantic role in your stylesheet. Assigning roles instead of raw color
+        names keeps layouts predictable when you iterate.
+      </p>
+      <ol class="guide-steps">
+        <li>Open any palette and copy individual HEX codes or the full set.</li>
+        <li>Assign your calmest light or dark shade as <code>--surface</code>.</li>
+        <li>Pick your highest-contrast shade for body text (<code>--ink</code>).</li>
+        <li>Reserve vibrant colors for interactive buttons and focus highlights.</li>
+      </ol>
+    </article>
+
+    <article class="content-card code-card">
+      <p class="eyebrow">CSS custom properties example</p>
+      <pre><code>{{ cssExample }}</code></pre>
+      <p class="muted">
+        Works in plain CSS, Angular, React, Tailwind config, or Figma variables.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="page-width section info-section">
+  <div class="section-heading">
+    <h2>Explore palettes by mood</h2>
+    <a routerLink="/palettes">Browse full library ↗</a>
+  </div>
+  <div class="tags">
+    @for (tag of tags; track tag) {
+      <a routerLink="/search-palettes" [queryParams]="{ q: tag }"
+        >#{{ tag }} ↗</a
+      >
+    }
+  </div>
+</section>
+
+<section id="faq" class="page-width section faq-section">
+  <div class="section-heading">
+    <h2>Frequently asked questions</h2>
+    <a routerLink="/about" fragment="contact">Contact us ↗</a>
+  </div>
+  <div class="faq-list">
+    @for (item of faqs; track item.question) {
+      <details class="faq-item">
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
+    }
+  </div>
+</section>

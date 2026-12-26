@@ -18,7 +18,7 @@
 <section class="page-width section" aria-labelledby="inspiration-title">
   <div class="section-heading">
     <h2 id="inspiration-title">Explore inspiring color palettes</h2>
-    <a routerLink="/palettes">View all ↗</a>
+    <a routerLink="/palettes">View all {{ totalExamples }}+ ↗</a>
   </div>
   @if (offline()) {
     <p class="notice">
@@ -55,6 +55,21 @@
     </div>
   </div>
 </section>
+<section class="page-width section" aria-labelledby="features-title">
+  <div class="section-heading">
+    <h2 id="features-title">Everything you need for faster color decisions</h2>
+    <a routerLink="/about">About COLORceil ↗</a>
+  </div>
+  <div class="feature-grid">
+    @for (feature of features; track feature.title) {
+      <article [class]="'feature-card accent-' + feature.accent">
+        <p class="eyebrow">{{ feature.eyebrow }}</p>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </article>
+    }
+  </div>
+</section>
 <section class="page-width section">
   <div class="section-heading">
     <h2>Color palette collections for every mood</h2>
@@ -67,7 +82,11 @@
           [src]="collection.image"
           [alt]="collection.tag + ' color inspiration'"
           loading="lazy"
-        /><strong>#{{ collection.tag }} ↗</strong></a
+        />
+        <div class="collection-meta">
+          <strong>#{{ collection.tag }} ↗</strong>
+          <span>{{ collection.note }}</span>
+        </div></a
       >
     }
   </div>
@@ -79,6 +98,25 @@
       <a routerLink="/search-palettes" [queryParams]="{ q: tag }"
         >#{{ tag }} ↗</a
       >
+    }
+  </div>
+  <div class="actions centered">
+    <a class="button pink" routerLink="/palettes" fragment="mood"
+      >Match colors to how you feel ↗</a
+    >
+  </div>
+</section>
+<section class="page-width section home-faq" aria-labelledby="home-faq-title">
+  <div class="section-heading">
+    <h2 id="home-faq-title">Common questions</h2>
+    <a routerLink="/guide">Color guide &amp; full FAQ ↗</a>
+  </div>
+  <div class="faq-list">
+    @for (item of faqPreview; track item.question) {
+      <details class="faq-item">
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
     }
   </div>
 </section>

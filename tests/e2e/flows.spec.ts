@@ -168,3 +168,90 @@ test('validation errors, reset email configuration, and 404 remain visible', asy
     page.getByRole('heading', { name: 'This color is off the canvas.' }),
   ).toBeVisible();
 });
+
+test('informational and legal pages load from footer links with zero horizontal overflow', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await footer.getByRole('link', { name: 'Color guide & FAQ', exact: true }).click();
+  await expect(page).toHaveURL(/\/guide$/);
+  await expect(
+    page.getByRole('heading', { name: /How to build palettes/ }),
+  ).toBeVisible();
+  await footer.getByRole('link', { name: 'About COLORceil', exact: true }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(
+    page.getByRole('heading', { name: /Built for bold ideas/ }),
+  ).toBeVisible();
+  await footer.getByRole('link', { name: 'Privacy Policy', exact: true }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByRole('heading', { name: 'Privacy Policy' })).toBeVisible();
+  await footer.getByRole('link', { name: 'Terms of Use', exact: true }).click();
+  await expect(page).toHaveURL(/\/terms$/);
+  await expect(page.getByRole('heading', { name: 'Terms of Use' })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ['/guide', '/about', '/privacy', '/terms']) {
+    await page.goto(route);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
+
+test('mood suggestions stay private and long libraries load in steps', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Match colors to how you feel ↗' }).click();
+  await expect(page).toHaveURL(/\/palettes#mood$/);
+  const picker = page.locator('app-mood-picker');
+  await expect(page.locator('.catalog > .palette-grid app-palette-card').first()).toBeAttached();
+  await expect(
+    page.getByRole('heading', { name: 'How are you feeling?' }),
+  ).toBeInViewport();
+  await picker.getByRole('button', { name: 'Stressed', exact: true }).click();
+  await expect(
+    picker.getByRole('button', { name: 'Help me unwind', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(picker.locator('app-palette-card')).toHaveCount(3);
+  await picker.getByRole('button', { name: 'Match my mood', exact: true }).click();
+  await picker
+    .getByRole('button', { name: 'View After midnight', exact: true })
+    .click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(
+    picker.getByRole('button', { name: 'View After midnight', exact: true }),
+  ).toBeFocused();
+  expect(page.url()).not.toMatch(/stress/i);
+
+  await page.goto('/search-palettes?q=calm');
+  await expect(page.getByText('that feel like “calm”')).toBeVisible();
+
+  await page.route('**/api/palettes', (route) =>
+    route.fulfill({
+      json: {
+        palettes: Array.from({ length: 30 }, (_, i) => ({
+          _id: `many-${i}`,
+          name: `Many ${i}`,
+          colors: ['#111111', '#222222', '#333333', '#444444', '#555555'],
+          tags: [],
+          createdAt: new Date(Date.UTC(2026, 0, 31 - i)).toISOString(),
+        })),
+      },
+    }),
+  );
+  await page.goto('/palettes');
+  await expect(page.locator('app-palette-card')).toHaveCount(24);
+  await page.getByRole('button', { name: 'Show more (6 left) ↓' }).click();
+  await expect(page.locator('app-palette-card')).toHaveCount(30);
+  await expect(
+    page.getByRole('button', { name: 'View Many 24', exact: true }),
+  ).toBeFocused();
+  await expect(page.getByRole('button', { name: /Show more/ })).toHaveCount(0);
+});

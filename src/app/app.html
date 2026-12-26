@@ -24,6 +24,9 @@
       (click)="menu.set(false)"
       >Color tools</a
     >
+    <a routerLink="/guide" routerLinkActive="active" (click)="menu.set(false)"
+      >Guide</a
+    >
     <form class="nav-search" (ngSubmit)="search()" role="search">
       <label class="sr-only" for="nav-query">Search palettes</label
       ><input
@@ -64,7 +67,75 @@
   <router-outlet />
 </main>
 <footer>
-  <a class="logo" routerLink="/">COLOR<span>ceil</span></a>
-  <p>Color palettes and inspiration for your next design.</p>
-  <a routerLink="/generate-palettes">Create a palette ↗</a>
+  <div class="page-width footer-grid">
+    <div class="footer-brand">
+      <a class="logo" routerLink="/">COLOR<span>ceil</span></a>
+      <p>{{ site.tagline }}</p>
+      <p class="footer-sub">
+        Discover curated five-color combinations by mood, fine-tune HEX &amp;
+        RGB values, and save your favorite palettes for every creative project.
+      </p>
+      <a class="button" routerLink="/generate-palettes">Create a palette ↗</a>
+    </div>
+    <div class="footer-col">
+      <h2>Explore</h2>
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/palettes">Palette library</a></li>
+        <li><a routerLink="/generate-palettes">Palette creator</a></li>
+        <li>
+          <a routerLink="/search-palettes" [queryParams]="{ q: 'pastel' }"
+            >#pastel palettes</a
+          >
+        </li>
+        <li>
+          <a routerLink="/search-palettes" [queryParams]="{ q: 'minimal' }"
+            >#minimal palettes</a
+          >
+        </li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a routerLink="/guide">Color guide &amp; FAQ</a></li>
+        <li><a routerLink="/about">About COLORceil</a></li>
+        <li><a routerLink="/about" fragment="contact">Contact</a></li>
+        <li>
+          <a
+            [href]="site.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+        </li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Legal &amp; Account</h2>
+      <ul>
+        <li><a routerLink="/privacy">Privacy Policy</a></li>
+        <li><a routerLink="/terms">Terms of Use</a></li>
+        @if (api.user()) {
+          <li><a routerLink="/my-palettes">My palettes</a></li>
+        } @else {
+          <li><a routerLink="/signin">Sign in ↗</a></li>
+          <li><a routerLink="/signup">Create account</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="page-width footer-bottom-inner">
+      <p>
+        © {{ site.copyrightYear }} {{ site.copyrightHolder }}. All rights
+        reserved.
+      </p>
+      <div class="footer-bottom-links">
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/terms">Terms</a>
+        <a routerLink="/guide">FAQ</a>
+      </div>
+    </div>
+  </div>
 </footer>
