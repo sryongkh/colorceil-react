@@ -28,21 +28,28 @@
       >Create palette +</a
     >
   </div>
+  @if (!mine) {
+    <app-mood-picker [palettes]="palettes()" />
+  }
   <div class="results-toolbar">
     <p>
       {{ filtered().length }} palettes
-      @if (term()) {
+      @if (mood()) {
+        that feel like “{{ term() }}”, closest first
+      } @else if (term()) {
         matching “{{ term() }}”
       }
     </p>
-    <label
-      >Sort by
-      <select [ngModel]="sort()" (ngModelChange)="sort.set($event)">
-        <option value="newest">Newest</option>
-        <option value="oldest">Oldest</option>
-        <option value="name">Name A–Z</option>
-      </select></label
-    >
+    @if (!mood()) {
+      <label
+        >Sort by
+        <select [ngModel]="sort()" (ngModelChange)="sortBy($event)">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="name">Name A–Z</option>
+        </select></label
+      >
+    }
   </div>
   @if (error()) {
     <div class="notice error" role="alert">
@@ -72,8 +79,8 @@
       >
     </div>
   }
-  <div class="palette-grid">
-    @for (palette of filtered(); track palette._id) {
+  <div class="palette-grid" #grid>
+    @for (palette of shown(); track palette._id) {
       <div>
         <app-palette-card [palette]="palette" />
         @if (mine) {
@@ -92,4 +99,11 @@
       </div>
     }
   </div>
+  @if (filtered().length > shown().length) {
+    <div class="actions centered">
+      <button class="button" (click)="showMore()">
+        Show more ({{ filtered().length - shown().length }} left) ↓
+      </button>
+    </div>
+  }
 </section>

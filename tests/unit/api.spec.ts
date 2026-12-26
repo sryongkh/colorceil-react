@@ -80,6 +80,12 @@ describe('Api', () => {
     expect(api.demo()).toBe(false);
   });
 
+  it('asks the server for only as many palettes as the page shows', async () => {
+    const result = api.palettes(false, 9);
+    http.expectOne({ method: 'GET', url: '/api/palettes?limit=9' }).flush({ palettes: [] });
+    expect((await result).palettes).toEqual([]);
+  });
+
   it('propagates collection errors instead of inventing an empty result', async () => {
     const result = api.palettes(true);
     const assertion = expect(result).rejects.toMatchObject({ status: 401 });

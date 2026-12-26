@@ -16,7 +16,7 @@ export const routes: Routes = [
     title: 'Explore Color Palettes for Design Inspiration | COLORceil',
     data: {
       description:
-        'Find color palettes for your next design. Browse pastel, warm, bright, and nature-inspired color combinations, then customize your favorite shades.',
+        'Find color palettes for your next design. Browse pastel, warm, bright, minimal, retro, and nature-inspired color combinations, then customize your favorite shades.',
     },
     loadComponent: () =>
       import('./features/palettes/catalog/catalog').then((m) => m.Catalog),
@@ -53,6 +53,46 @@ export const routes: Routes = [
     },
     loadComponent: () =>
       import('./features/palettes/generator/generator').then((m) => m.Generator),
+  },
+  {
+    path: 'guide',
+    title: 'Color Guide & FAQ | COLORceil',
+    data: {
+      description:
+        'Learn how to build balanced five-color palettes with the 60-30-10 rule, check text contrast, map HEX codes to CSS variables, and read answers to common COLORceil questions.',
+    },
+    loadComponent: () =>
+      import('./features/info/guide/guide').then((m) => m.Guide),
+  },
+  {
+    path: 'about',
+    title: 'About COLORceil — Color Palette Studio',
+    data: {
+      description:
+        'Learn about COLORceil, a distraction-free color palette studio for discovering, customizing, and saving five-color combinations for web and brand design.',
+    },
+    loadComponent: () =>
+      import('./features/info/about/about').then((m) => m.About),
+  },
+  {
+    path: 'privacy',
+    title: 'Privacy Policy | COLORceil',
+    data: {
+      description:
+        'Read how COLORceil handles account emails, HttpOnly session cookies, local draft storage, and public saved palettes.',
+    },
+    loadComponent: () =>
+      import('./features/info/privacy/privacy').then((m) => m.Privacy),
+  },
+  {
+    path: 'terms',
+    title: 'Terms of Use | COLORceil',
+    data: {
+      description:
+        'Review the terms for using COLORceil color palettes in personal and commercial projects and sharing saved palettes in the public library.',
+    },
+    loadComponent: () =>
+      import('./features/info/terms/terms').then((m) => m.Terms),
   },
   ...['signin', 'signup', 'forgotpassword', 'reset-password'].map((path) => ({
     path,

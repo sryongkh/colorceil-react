@@ -71,6 +71,37 @@ describe('Catalog', () => {
     expect(catalog.filtered().map(p => p._id)).toEqual(['3']);
   });
 
+  it('shows 24 palettes at a time and starts over for a new search or sort', async () => {
+    api.palettes.mockResolvedValue({
+      palettes: Array.from({ length: 60 }, (_, i) => ({ ...samples[0], _id: `${i}` })),
+    });
+    const { catalog, params } = create();
+    await Promise.resolve();
+    expect(catalog.shown()).toHaveLength(24);
+    catalog.showMore();
+    expect(catalog.shown()).toHaveLength(48);
+    catalog.showMore();
+    expect(catalog.shown()).toHaveLength(60);
+    catalog.sortBy('name');
+    expect(catalog.shown()).toHaveLength(24);
+    catalog.showMore();
+    params.next(convertToParamMap({ q: 'zesty' }));
+    expect(catalog.filtered()).toHaveLength(60);
+    expect(catalog.shown()).toHaveLength(24);
+  });
+
+  it('answers a feeling word with the closest colors, but prefers real text matches', async () => {
+    const { catalog, params } = create('search-palettes', 'calm');
+    await Promise.resolve();
+    expect(catalog.mood()?.id).toBe('calm');
+    expect(catalog.filtered()).toHaveLength(3);
+    catalog.palettes.update(palettes => [...palettes, { ...samples[1], _id: '4', name: 'Calm sea' }]);
+    expect(catalog.mood()).toBeUndefined();
+    expect(catalog.filtered().map(p => p._id)).toEqual(['4']);
+    params.next(convertToParamMap({ q: 'missing' }));
+    expect(catalog.filtered()).toEqual([]);
+  });
+
   it('removes an empty search query from the URL', () => {
     const { catalog } = create();
     catalog.query = '   ';

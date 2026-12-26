@@ -2,10 +2,14 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createApp } from "../../src/server/app.js";
 import { seedPalettes } from "../../src/server/seed.js";
 import User from "../../src/server/models/User.js";
+
+const exampleCount = JSON.parse(
+  readFileSync(new URL("../../src/data/example-palettes.json", import.meta.url), "utf8"),
+).length;
 
 let mongo, server, url;
 const mail = [];
@@ -52,9 +56,26 @@ after(async () => {
 test("public palettes seed once and unknown APIs return JSON 404", async () => {
   const response = await request("/palettes");
   assert.equal(response.status, 200);
-  assert.equal((await response.json()).palettes.length, 9);
+  assert.equal((await response.json()).palettes.length, exampleCount);
   assert.equal((await request("/health")).status, 200);
   assert.equal((await request("/missing")).status, 404);
+});
+test("public palettes honor a limit and only they are shared-cacheable", async () => {
+  const count = async (query) =>
+    (await (await request(`/palettes${query}`)).json()).palettes.length;
+  assert.equal(await count("?limit=3"), 3);
+  assert.equal(await count("?limit=9999"), exampleCount);
+  for (const invalid of ["0", "-1", "abc", "", "3&limit=2"])
+    assert.equal(await count(`?limit=${invalid}`), exampleCount);
+  assert.match(
+    (await request("/palettes")).headers.get("cache-control"),
+    /s-maxage=60/,
+  );
+  for (const path of ["/palettes/mine", "/auth/me"])
+    assert.doesNotMatch(
+      (await request(path)).headers.get("cache-control") ?? "",
+      /s-maxage|public/,
+    );
 });
 test("signup, login, ownership, persistence, delete, and sign out", async () => {
   assert.equal(

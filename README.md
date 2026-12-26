@@ -4,7 +4,8 @@ COLORceil is a color palette app built with **MongoDB, Express, Angular, and Nod
 
 ## Features
 
-- Browse palettes and search by name, tag, or HEX code; sort by date or name.
+- Browse palettes and search by name, tag, or HEX code; sort by date or name. The library shows 24 palettes at a time.
+- Pick a feeling to get three palettes that match it or gently shift it, with scoring done in the browser from each palette's colors. The choice is never saved or sent. Searching a feeling word such as "calm" or "เหนื่อย" also works when no name or tag matches.
 - Open palette details, copy HEX codes, and customize an existing palette.
 - Edit five colors with synchronized HEX, RGB number inputs, and sliders; shuffle colors.
 - Register, sign in, and sign out using an HttpOnly session cookie.
@@ -111,10 +112,11 @@ The unit suite covers:
 - HTTP request/response contracts, session restoration, login/logout failures, and API error messages.
 - The route guard's decisions after asynchronous session restoration.
 - Draft import and recovery, corrupt or unavailable storage, RGB/HEX editing, shuffle, failed saves, guest redirects, and duplicate-submit prevention.
-- Catalog filtering and sorting without mutation, query updates, retries, and deletion success/cancellation/failure.
+- Mood scoring, suggestions for each feeling, repeated color sets, and feeling words.
+- Catalog filtering and sorting without mutation, 24-at-a-time display, query updates, retries, and deletion success/cancellation/failure.
 - Authentication form validation, password confirmation, approved return URLs, failed login retries, and password-reset states.
 
-Coverage is intentionally scoped to the six tested application modules: the API service, authentication guard, auth controller, catalog controller, generator controller, and color utilities. It does not measure the entire application, rendered templates, the application shell, or the server. Minimums for this scope are 90% statements, 75% branches, 85% functions, and 90% lines. Open `coverage/colorceil/index.html` for the HTML report; `coverage/colorceil/lcov.info` is available for coverage tools. Generated coverage is ignored by Git.
+Coverage is intentionally scoped to the seven tested application modules: the API service, authentication guard, auth controller, catalog controller, generator controller, color utilities, and mood utilities. It does not measure the entire application, rendered templates, the application shell, or the server. Minimums for this scope are 90% statements, 75% branches, 85% functions, and 90% lines. Open `coverage/colorceil/index.html` for the HTML report; `coverage/colorceil/lcov.info` is available for coverage tools. Generated coverage is ignored by Git.
 
 GitHub Actions runs the coverage check and integration suite before browser tests. See the [Angular testing guide](https://angular.dev/guide/testing) and [HTTP testing guide](https://angular.dev/guide/http/testing) for the underlying tools.
 
@@ -169,4 +171,4 @@ Server-only dependencies stay in `src/server`; browser code must not import them
 
 `vercel.json` builds Angular into `dist/colorceil/browser`, preserves SPA deep links, and routes `/api/*` to the shared Node function in `api/index.js`. Before MongoDB is configured, this function serves the example library in read-only preview mode and clearly rejects account and save actions. It never pretends to persist a palette.
 
-To enable real accounts and saved palettes, set `MONGODB_URI` and a randomly generated `TOKEN_SECRET` in the Vercel project's environment settings, then redeploy. Keep Production and Preview databases/secrets separate. `APP_ORIGIN` can be set to the exact HTTPS public origin; otherwise the function uses Vercel's production or preview hostname. SMTP settings remain optional for password reset email. The function caches its database connection within a warm instance.
+To enable real accounts and saved palettes, set `MONGODB_URI` and a randomly generated `TOKEN_SECRET` in the Vercel project's environment settings, then redeploy. Keep Production and Preview databases/secrets separate. `APP_ORIGIN` can be set to the exact HTTPS public origin; otherwise the function uses Vercel's production or preview hostname. SMTP settings remain optional for password reset email. The function caches its database connection within a warm instance. The public palette list is cached at the CDN for 60 seconds, so new or deleted palettes can take up to a minute to change there; personal collections and account data are never cached.

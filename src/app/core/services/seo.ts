@@ -4,6 +4,7 @@ import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { SITE_INFO } from '../config/site-info';
 
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -20,11 +21,12 @@ export class Seo {
       .subscribe(() => {
         let route = this.route;
         while (route.firstChild) route = route.firstChild;
-        const { description, robots = 'index,follow' } = route.snapshot.data;
+        const { description = SITE_INFO.description, robots = 'index,follow' } =
+          route.snapshot.data;
         const title =
           route.snapshot.title ??
           'Color Palettes & Color Combinations | COLORceil';
-        const url = `https://colorceil-react.vercel.app${this.router.url.split(/[?#]/)[0]}`;
+        const url = `${SITE_INFO.url}${this.router.url.split(/[?#]/)[0]}`;
         this.meta.updateTag({ name: 'description', content: description });
         this.meta.updateTag({ name: 'robots', content: robots });
         this.meta.updateTag({ property: 'og:title', content: title });

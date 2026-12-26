@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import mongoose from "mongoose";
 import nodemailer from "nodemailer";
-import { createApp } from "./app.js";
+import { createApp, paletteLimit } from "./app.js";
 import { seedPalettes } from "./seed.js";
 
 const examples = JSON.parse(
@@ -20,13 +20,18 @@ export function createDeploymentHandler({ env = process.env } = {}) {
   let app;
   let connection;
   return async (req, res) => {
-    const pathname = new URL(req.url, "https://colorceil.invalid").pathname;
+    const { pathname, searchParams } = new URL(
+      req.url,
+      "https://colorceil.invalid",
+    );
     // Publish an honest read-only showcase before a database has been provisioned.
     if (!env.MONGODB_URI || !env.TOKEN_SECRET) {
       if (req.method === "GET" && pathname === "/api/palettes") {
         return json(res, 200, {
           demo: true,
-          palettes: examples.map((p, i) => ({ ...p, _id: `example-${i}` })),
+          palettes: examples
+            .slice(0, paletteLimit(searchParams.get("limit")))
+            .map((p, i) => ({ ...p, _id: `example-${i}` })),
         });
       }
       if (req.method === "GET" && pathname === "/api/auth/me")

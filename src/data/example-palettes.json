@@ -43,5 +43,50 @@
     "name": "Coffee break",
     "colors": ["#432818", "#6F1D1B", "#99582A", "#BB9457", "#FFE6A7"],
     "tags": ["earth", "warm"]
+  },
+  {
+    "name": "Nordic mist",
+    "colors": ["#1E293B", "#475569", "#94A3B8", "#CBD5E1", "#F8FAFC"],
+    "tags": ["minimal", "cool"]
+  },
+  {
+    "name": "Retro diner",
+    "colors": ["#2B2D42", "#EF233C", "#FFBE0B", "#06D6A0", "#EDF2F4"],
+    "tags": ["retro", "bright"]
+  },
+  {
+    "name": "Matcha latte",
+    "colors": ["#344E41", "#588157", "#A3B18A", "#DAD7CD", "#FAF3E0"],
+    "tags": ["nature", "minimal"]
+  },
+  {
+    "name": "Cyber arcade",
+    "colors": ["#0B0C10", "#1F2833", "#FF2E93", "#00F5D4", "#FEE440"],
+    "tags": ["neon", "dark"]
+  },
+  {
+    "name": "Terracotta sun",
+    "colors": ["#7F4F24", "#B08968", "#DDB892", "#E6CCB2", "#EDE0D4"],
+    "tags": ["earth", "minimal"]
+  },
+  {
+    "name": "Cotton candy",
+    "colors": ["#FFAFCC", "#FFC8DD", "#CDB4DB", "#BDE0FE", "#A2D2FF"],
+    "tags": ["pastel", "candy"]
+  },
+  {
+    "name": "Autumn sketchbook",
+    "colors": ["#3D2C2E", "#9E2A2B", "#E09F3E", "#FFF3B0", "#540B0E"],
+    "tags": ["autumn", "warm"]
+  },
+  {
+    "name": "Blueprint studio",
+    "colors": ["#0A2463", "#1E3A8A", "#3157EF", "#93C5FD", "#EFF6FF"],
+    "tags": ["blue", "minimal"]
+  },
+  {
+    "name": "Citrus pop",
+    "colors": ["#151515", "#FFB443", "#FF6B6B", "#4ECDC4", "#FFFEF9"],
+    "tags": ["retro", "bright"]
   }
 ]

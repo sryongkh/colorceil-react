@@ -1,0 +1,92 @@
+<section class="page-width section legal-page">
+  <p class="eyebrow"><span class="dot"></span> Legal · Privacy</p>
+  <h1>Privacy Policy</h1>
+  <p class="intro">
+    COLORceil is designed to keep data collection minimal and transparent. This
+    policy explains what information is stored when you browse, create drafts,
+    or sign in with an account.
+  </p>
+  <p class="muted">Last updated: {{ site.lastUpdated }}</p>
+
+  <div class="legal-sections">
+    <article class="content-card">
+      <h2>1. Information we collect</h2>
+      <ul>
+        <li>
+          <strong>Browsing without an account:</strong> You can explore palettes
+          and use the five-color creator without providing any personal
+          information.
+        </li>
+        <li>
+          <strong>Account registration:</strong> If you create an account, we
+          store your email address and a securely hashed version of your
+          password (using bcrypt). We never store plaintext passwords.
+        </li>
+        <li>
+          <strong>Saved palettes:</strong> When you save a palette, we store its
+          name, five HEX color codes, optional tags, creation timestamp, and a
+          reference to your account so you can manage or delete it later.
+        </li>
+      </ul>
+    </article>
+
+    <article class="content-card">
+      <h2>2. Public visibility of saved palettes</h2>
+      <p>
+        Palettes saved to your account are displayed in the public COLORceil
+        library so visitors can discover and customize color combinations. Your
+        email address is never displayed publicly alongside a palette. Avoid
+        putting private or sensitive personal details into palette names or
+        tags.
+      </p>
+    </article>
+
+    <article class="content-card">
+      <h2>3. Cookies &amp; browser storage</h2>
+      <ul>
+        <li>
+          <strong>Session cookie:</strong> When you sign in, COLORceil sets a
+          single strictly necessary <code>HttpOnly</code> cookie
+          (<code>colorceil_session</code>) to keep you authenticated. Signing
+          out clears this cookie immediately.
+        </li>
+        <li>
+          <strong>Local draft storage:</strong> The palette creator saves your
+          in-progress colors, name, and tags in your browser's local storage so
+          your work survives page refreshes and sign-in redirects. This draft
+          stays on your device until you save or clear it.
+        </li>
+        <li>
+          <strong>No ad trackers:</strong> COLORceil does not use third-party
+          advertising cookies or cross-site behavioral tracking.
+        </li>
+      </ul>
+    </article>
+
+    <article class="content-card">
+      <h2>4. Password reset emails</h2>
+      <p>
+        If email delivery is configured on this deployment and you request a
+        password reset, we send a single-use reset link to your registered email
+        address. Reset tokens are stored in hashed form, expire automatically
+        after 30 minutes, and invalidate earlier active sessions once used.
+      </p>
+    </article>
+
+    <article class="content-card">
+      <h2>5. Managing or deleting your data</h2>
+      <p>
+        You can delete any palette you created at any time from
+        <a routerLink="/my-palettes">My palettes</a>. To request full account
+        removal or ask a privacy question, open an issue on
+        <a
+          [href]="site.githubUrl + '/issues'"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        >. Issues are public, so please leave out your email address and other
+        personal details.
+      </p>
+    </article>
+  </div>
+</section>

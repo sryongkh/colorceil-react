@@ -48,10 +48,11 @@ export class Api {
     await firstValueFrom(this.http.post('/api/auth/logout', {}));
     this.user.set(null);
   }
-  palettes(mine = false) {
+  palettes(mine = false, limit?: number) {
     return firstValueFrom(
       this.http.get<{ palettes: Palette[]; demo?: boolean }>(
         `/api/palettes${mine ? '/mine' : ''}`,
+        limit ? { params: { limit } } : {},
       ),
     ).then((result) => {
       this.demo.set(result.demo === true);
