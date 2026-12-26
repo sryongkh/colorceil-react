@@ -2,6 +2,10 @@
 
 COLORceil is a color palette app built with **MongoDB, Express, Angular, and Node.js**. This branch migrates the original React/Vite frontend to a standalone Angular application while keeping COLORceil's bright colors, bold borders, and palette workflow.
 
+**[Open the live demo](https://colorceil-react.vercel.app/)**. You can browse palettes and edit colors there. Creating accounts and saving palettes need the full setup under [Run locally](#run-locally).
+
+![COLORceil palette editor: five color columns with their HEX codes, and RGB inputs below](docs/editor.webp)
+
 ## Features
 
 - Browse palettes and search by name, tag, or HEX code; sort by date or name.
